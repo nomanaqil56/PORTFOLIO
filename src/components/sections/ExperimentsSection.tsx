@@ -107,22 +107,34 @@ function InteractiveParticlePlayground({ reducedMotion }: { reducedMotion: boole
     return () => window.cancelAnimationFrame(rafId);
   }, [reducedMotion]);
 
+  const updatePointer = (clientX: number, clientY: number, rect: DOMRect) => {
+    pointerRef.current = {
+      x: clientX - rect.left,
+      y: clientY - rect.top,
+      active: true,
+    };
+  };
+
   return (
     <canvas
       ref={canvasRef}
       data-cursor="explore"
+      onPointerDown={(e) => {
+        updatePointer(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect());
+      }}
       onPointerMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        pointerRef.current = {
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
-          active: true,
-        };
+        updatePointer(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect());
+      }}
+      onPointerUp={() => {
+        pointerRef.current.active = false;
+      }}
+      onPointerCancel={() => {
+        pointerRef.current.active = false;
       }}
       onPointerLeave={() => {
         pointerRef.current.active = false;
       }}
-      className="h-36 w-full rounded-xl border border-white/[0.08] bg-black/55"
+      className="h-36 w-full touch-pan-y rounded-xl border border-white/[0.08] bg-black/55"
       aria-label="Interactive particle network canvas"
     />
   );
@@ -159,7 +171,7 @@ function TypographyPlayground({ reducedMotion }: { reducedMotion: boolean }) {
               key={label}
               type="button"
               onClick={() => setSpread(val)}
-              className={`cursor-pointer rounded-md border px-2 py-0.5 font-mono text-[9.5px] uppercase transition-colors ${
+              className={`min-h-8 cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[9.5px] uppercase transition-colors md:min-h-0 md:px-2 md:py-0.5 ${
                 spread === val
                   ? 'border-white/40 bg-white/10 text-white'
                   : 'border-white/10 text-neutral-400 hover:text-white'
@@ -173,7 +185,7 @@ function TypographyPlayground({ reducedMotion }: { reducedMotion: boolean }) {
         <button
           type="button"
           onClick={() => setSlant((prev) => !prev)}
-          className={`cursor-pointer rounded-md border px-2.5 py-0.5 font-mono text-[9.5px] uppercase transition-colors ${
+          className={`min-h-8 cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[9.5px] uppercase transition-colors md:min-h-0 md:py-0.5 ${
             slant
               ? 'border-[#d6b384]/50 bg-[#d6b384]/15 text-[#d6b384]'
               : 'border-white/10 text-neutral-400 hover:text-white'
@@ -210,7 +222,7 @@ export function ExperimentsSection({
         <div className="w-full space-y-6 md:ml-auto md:w-[60%] lg:w-[58%]">
           <div className="space-y-3">
             <SectionEyebrow text="05 / Digital Playground" />
-            <h2 className="kinetic-headline font-display text-[clamp(2.25rem,4.6vw,3.75rem)] font-bold uppercase leading-[0.98] tracking-[-0.015em] text-white">
+            <h2 className="kinetic-headline font-display text-[clamp(1.75rem,7.2vw,3.75rem)] font-bold uppercase leading-[0.98] tracking-[-0.015em] text-white md:text-[clamp(2.25rem,4.6vw,3.75rem)]">
               <KineticText
                 text="EXPERIMENTS & INTERACTIVE LABS"
                 mode="words"
@@ -248,7 +260,7 @@ export function ExperimentsSection({
                         onAudioCue(700);
                         onFinishChange(opt.id);
                       }}
-                      className={`cursor-pointer rounded-md py-1 font-mono text-[9.5px] uppercase transition-colors ${
+                      className={`min-h-9 cursor-pointer rounded-md py-1.5 font-mono text-[9.5px] uppercase transition-colors md:min-h-0 md:py-1 ${
                         finish === opt.id
                           ? 'bg-white/15 text-white'
                           : 'text-neutral-400 hover:text-white'
@@ -273,7 +285,7 @@ export function ExperimentsSection({
                           onAudioCue(660);
                           onSpinMultiplierChange(speed);
                         }}
-                        className={`cursor-pointer rounded-md border px-2 py-0.5 font-mono text-[9.5px] transition-colors ${
+                        className={`min-h-8 cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[9.5px] transition-colors md:min-h-0 md:px-2 md:py-0.5 ${
                           spinMultiplier === speed
                             ? 'border-white/35 bg-white/10 text-white'
                             : 'border-white/10 text-neutral-400 hover:text-white'
@@ -287,7 +299,7 @@ export function ExperimentsSection({
                   <button
                     type="button"
                     onClick={onResetDrag}
-                    className="inline-flex cursor-pointer items-center gap-1 font-mono text-[9.5px] uppercase text-neutral-400 hover:text-white"
+                    className="inline-flex min-h-8 cursor-pointer items-center gap-1 font-mono text-[9.5px] uppercase text-neutral-400 hover:text-white md:min-h-0"
                   >
                     <RotateCcw className="h-3 w-3" aria-hidden="true" />
                     Reset Pose
@@ -303,7 +315,7 @@ export function ExperimentsSection({
                         onAudioCue(740);
                         onAccentOverrideChange(sw.hex);
                       }}
-                      className={`cursor-pointer rounded-full border px-2.5 py-0.5 font-mono text-[9.5px] uppercase transition-colors ${
+                      className={`min-h-8 cursor-pointer rounded-full border px-3 py-1 font-mono text-[9.5px] uppercase transition-colors md:min-h-0 md:px-2.5 md:py-0.5 ${
                         accentOverrideHex === sw.hex
                           ? 'border-white/40 bg-white/10 text-white'
                           : 'border-white/10 text-neutral-400 hover:text-white'
@@ -332,7 +344,7 @@ export function ExperimentsSection({
               </div>
               <InteractiveParticlePlayground reducedMotion={reducedMotion} />
               <p className="font-mono text-[10px] text-neutral-400">
-                Move pointer across canvas to repel spatial nodes in real time.
+                Move or touch-drag across canvas to repel spatial nodes in real time.
               </p>
             </div>
 

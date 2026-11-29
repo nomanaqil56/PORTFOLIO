@@ -39,14 +39,14 @@ export function ContactSection({
       id="contact"
       data-section-id="contact"
       aria-label="Contact"
-      className="relative z-20 flex min-h-[100svh] flex-col justify-end px-4 pb-10 pt-56 sm:px-8 md:px-12"
+      className="relative z-20 flex min-h-[100svh] flex-col justify-end px-4 pb-24 pt-56 sm:px-8 md:px-12 md:pb-10"
     >
       <div className="mx-auto w-full max-w-3xl">
-        <GlassPanel className="p-6 sm:p-8 md:p-10">
+        <GlassPanel className="p-5 sm:p-8 md:p-10">
           <div className="space-y-6">
             <div className="space-y-3">
               <SectionEyebrow text="07 / Connect" />
-              <h2 className="kinetic-headline font-display text-[clamp(2.4rem,5.2vw,4.25rem)] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-white">
+              <h2 className="kinetic-headline font-display text-[clamp(1.85rem,7.8vw,4.25rem)] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-white md:text-[clamp(2.4rem,5.2vw,4.25rem)]">
                 <KineticText
                   text="LET'S BUILD SOMETHING INTENTIONAL"
                   mode="words"
@@ -78,7 +78,7 @@ export function ContactSection({
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-neutral-200 transition-colors hover:border-[#d6b384]/50 hover:text-white"
+                    className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-neutral-200 transition-colors hover:border-[#d6b384]/50 hover:text-white md:min-h-0 md:px-3.5"
                   >
                     {copied ? (
                       <>

@@ -152,8 +152,8 @@ function BlenderWireframeCanvas({
         }}
       />
       <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
-      <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.14em] text-neutral-400">
-        <span>Truncated Icosahedron · 12 Pentagons / 20 Hexagons</span>
+      <div className="pointer-events-none absolute bottom-2 left-3 right-3 flex flex-wrap items-center justify-between gap-1 font-mono text-[9px] uppercase tracking-[0.12em] text-neutral-400 sm:text-[9.5px] sm:tracking-[0.14em]">
+        <span className="truncate">Truncated Icosahedron · 12P / 20H</span>
         <span className="text-[#d6b384]">IPC 127.0.0.1:9855</span>
       </div>
     </div>
@@ -283,9 +283,14 @@ function MineHostNetworkDiagram({
       </div>
 
       {/* Interactive 5-stage horizontal / responsive network path */}
-      <div className="my-3 grid grid-cols-1 gap-2 sm:grid-cols-5">
+      <div
+        className={`my-3 grid gap-2 ${
+          compact ? 'grid-cols-2 lg:grid-cols-5' : 'grid-cols-2 sm:grid-cols-5'
+        }`}
+      >
         {nodes.map((node, i) => {
           const selected = i === activeIdx;
+          const isLastOdd = i === nodes.length - 1;
           return (
             <button
               key={node.id}
@@ -293,6 +298,12 @@ function MineHostNetworkDiagram({
               data-cursor="explore"
               onClick={() => onSelect(i)}
               className={`relative flex cursor-pointer flex-col justify-between rounded-lg border p-2.5 text-left transition-all ${
+                isLastOdd
+                  ? compact
+                    ? 'col-span-2 lg:col-span-1'
+                    : 'col-span-2 sm:col-span-1'
+                  : ''
+              } ${
                 selected
                   ? 'border-[#5eead4]/60 bg-[#5eead4]/12 text-white'
                   : 'border-white/10 bg-black/40 text-neutral-300 hover:border-white/25'
@@ -348,10 +359,10 @@ function AssistantConceptDiagram({
         compact ? 'min-h-[11rem]' : 'min-h-[14rem]'
       }`}
     >
-      <div className="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.14em]">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em]">
         <span className="inline-flex items-center gap-1.5 text-[#60a5fa]">
-          <Cpu className="h-3 w-3" aria-hidden="true" />
-          Local-First Intelligent System Architecture
+          <Cpu className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <span>Local-First Architecture</span>
         </span>
         <span className="text-neutral-500">Concept / Ongoing</span>
       </div>
@@ -433,9 +444,9 @@ function CueDropWaveformStage({
         compact ? 'min-h-[11rem]' : 'min-h-[14rem]'
       }`}
     >
-      <div className="flex items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em]">
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em]">
         <span className="inline-flex items-center gap-1.5 text-[#f472b6]">
-          <Disc3 className="h-3.5 w-3.5" aria-hidden="true" />
+          <Disc3 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           Minimal Waveform Widget Concept
         </span>
         <span className="text-neutral-500">Drag across bars</span>
@@ -515,15 +526,15 @@ function DuaenEditorialDiagram({
         compact ? 'min-h-[11rem]' : 'min-h-[14rem]'
       }`}
     >
-      <div className="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.14em]">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em]">
         <span className="inline-flex items-center gap-1.5 text-[#e07a5f]">
-          <LayoutGrid className="h-3 w-3" aria-hidden="true" />
-          Editorial Architecture &amp; Content Structure
+          <LayoutGrid className="h-3 w-3 shrink-0" aria-hidden="true" />
+          Editorial Architecture
         </span>
         <span className="text-neutral-500">Regd. GHA/00572/2020-21</span>
       </div>
 
-      <div className="my-3 grid grid-cols-2 gap-2">
+      <div className="my-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
         {nodes.map((node, i) => {
           const selected = i === activeIdx;
           return (

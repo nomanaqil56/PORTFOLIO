@@ -24,6 +24,7 @@ interface PortfolioCanvasProps {
   reducedMotion: boolean;
   isTouchPrimary: boolean;
   webglSupported: boolean;
+  paused: boolean;
 }
 
 export default function PortfolioCanvas({
@@ -40,6 +41,7 @@ export default function PortfolioCanvas({
   reducedMotion,
   isTouchPrimary,
   webglSupported,
+  paused,
 }: PortfolioCanvasProps) {
   const [contextLost, setContextLost] = useState(false);
   const [canvasElement, setCanvasElement] = useState<HTMLCanvasElement | null>(null);
@@ -95,11 +97,12 @@ export default function PortfolioCanvas({
       >
         <Canvas
           dpr={dpr}
+          frameloop={paused ? 'never' : 'always'}
           camera={{ fov: 45, near: 0.1, far: 100, position: [3.5, 1.55, 0.25] }}
           gl={{
             alpha: true,
             antialias: qualityTier !== 'low',
-            powerPreference: 'high-performance',
+            powerPreference: qualityTier === 'low' ? 'default' : 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.05,
           }}

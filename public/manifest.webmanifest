@@ -1,0 +1,17 @@
+{
+  "name": "Noman Aqil — Creative Technologist Portfolio",
+  "short_name": "Noman Aqil",
+  "description": "Interactive 3D digital portfolio of Noman Aqil — Developer, AI & Technology Enthusiast, and Creative Technologist.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

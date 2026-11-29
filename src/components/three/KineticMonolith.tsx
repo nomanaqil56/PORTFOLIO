@@ -221,16 +221,18 @@ export const KineticMonolith = forwardRef<THREE.Group, KineticMonolithProps>(
           </mesh>
         )}
 
-        {/* Depth-aware radial ground contact shadow */}
-        <mesh position={[0, -1.08, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[2.5, 2.5]} />
-          <meshBasicMaterial
-            map={shadowTexture}
-            transparent
-            opacity={0.42}
-            depthWrite={false}
-          />
-        </mesh>
+        {/* Depth-aware radial ground contact shadow (skipped on low mobile tier to save overdraw) */}
+        {quality !== 'low' && (
+          <mesh position={[0, -1.08, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[2.5, 2.5]} />
+            <meshBasicMaterial
+              map={shadowTexture}
+              transparent
+              opacity={0.42}
+              depthWrite={false}
+            />
+          </mesh>
+        )}
       </group>
     );
   },

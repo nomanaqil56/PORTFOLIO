@@ -108,7 +108,13 @@ export function SmoothScrollProvider({
     };
     window.addEventListener('resize', handleResize, { passive: true });
 
-    if (reducedMotion) {
+    const isCoarsePointer =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse)').matches;
+
+    // On touch devices, use native momentum scrolling for crisp Android feel and zero scroll lock;
+    // attach direct scroll listener so 3D stage stays synchronized 1:1 with touch scroll.
+    if (reducedMotion || isCoarsePointer) {
       window.addEventListener('scroll', syncProgressAndSection, { passive: true });
       return () => {
         window.removeEventListener('scroll', syncProgressAndSection);
@@ -118,10 +124,9 @@ export function SmoothScrollProvider({
     }
 
     const lenis = new Lenis({
-      duration: 0.95,
+      duration: 0.92,
       easing: (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.15,
     });
     lenisRef.current = lenis;
 

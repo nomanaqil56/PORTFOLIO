@@ -4,6 +4,7 @@ import { MarqueeBackdrop } from '@/components/animations/MarqueeBackdrop';
 import { SmoothScrollProvider } from '@/components/animations/SmoothScrollProvider';
 import { CustomCursor } from '@/components/interactions/CustomCursor';
 import { CommandPalette } from '@/components/navigation/CommandPalette';
+import { MobileFloatingNav } from '@/components/navigation/MobileFloatingNav';
 import { ScrollProgressBar } from '@/components/navigation/ScrollProgressBar';
 import { SideNavDots } from '@/components/navigation/SideNavDots';
 import { TopNav } from '@/components/navigation/TopNav';
@@ -19,6 +20,7 @@ import { FallbackSculpture } from '@/components/three/FallbackSculpture';
 import { FEATURED_PROJECTS } from '@/data/projects';
 import { useAudioFeedback } from '@/hooks/useAudioFeedback';
 import { useDeviceCapabilities } from '@/hooks/useDeviceCapabilities';
+import { usePageVisibility } from '@/hooks/usePageVisibility';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useScrollController } from '@/hooks/useScrollState';
 import type { MonolithFinish, ProjectCaseStudy } from '@/types/portfolio';
@@ -35,11 +37,13 @@ function PortfolioShell() {
   const dragOffsetRef = useRef({ yaw: 0, pitch: 0 });
 
   const reducedMotion = useReducedMotion();
+  const pageVisible = usePageVisibility();
   const { viewportProfile, qualityTier, dpr, webglSupported, isTouchPrimary } =
     useDeviceCapabilities();
   const { scrollProgressRef, stageProgressRef, scrollVelocityRef, scrollToSection } =
     useScrollController();
   const { soundEnabled, toggleSound, playCue } = useAudioFeedback(reducedMotion);
+  const canvasPaused = !pageVisible || Boolean(activeCaseStudy);
 
   const handleDragRotate = useCallback((dyaw: number, dpitch: number) => {
     dragOffsetRef.current.yaw += dyaw;
@@ -113,6 +117,7 @@ function PortfolioShell() {
           reducedMotion={reducedMotion}
           isTouchPrimary={isTouchPrimary}
           webglSupported={webglSupported}
+          paused={canvasPaused}
         />
       </Suspense>
 
@@ -125,6 +130,11 @@ function PortfolioShell() {
       />
 
       <SideNavDots onAudioCue={playCue} />
+      <MobileFloatingNav
+        reducedMotion={reducedMotion}
+        hidden={commandOpen || Boolean(activeCaseStudy)}
+        onAudioCue={playCue}
+      />
 
       <main>
         <IntroSection

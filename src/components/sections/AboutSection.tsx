@@ -37,7 +37,7 @@ export function AboutSection({
           <SectionEyebrow text="02 / About & Philosophy" />
 
           {/* Expressive masked philosophy centerpiece */}
-          <h2 className="kinetic-headline font-display text-[clamp(2rem,3.9vw,3.15rem)] font-bold uppercase leading-[0.98] tracking-[-0.015em] text-white">
+          <h2 className="kinetic-headline font-display text-[clamp(1.7rem,7vw,3.15rem)] font-bold uppercase leading-[0.98] tracking-[-0.015em] text-white md:text-[clamp(2rem,3.9vw,3.15rem)]">
             <KineticText
               text="DON'T JUST USE TECHNOLOGY."
               mode="words"
@@ -55,7 +55,7 @@ export function AboutSection({
           </h2>
 
           {/* Interactive storytelling pillar selector */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0a0a0d]/75 p-4 backdrop-blur-md">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0a0a0d]/80 p-4 backdrop-blur-md">
             <div className="flex flex-wrap gap-1.5">
               {OWNER_PROFILE.aboutPillars.map((pillar, idx) => (
                 <button
@@ -66,7 +66,7 @@ export function AboutSection({
                     onAudioCue(660 + idx * 30);
                     setActivePillar(idx);
                   }}
-                  className={`cursor-pointer rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
+                  className={`min-h-9 cursor-pointer rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors md:min-h-0 ${
                     activePillar === idx
                       ? 'border-[#d6b384]/55 bg-[#d6b384]/15 text-white'
                       : 'border-white/10 text-neutral-400 hover:border-white/25 hover:text-neutral-200'
@@ -126,7 +126,7 @@ export function AboutSection({
                       onAudioCue(720);
                       onFinishChange(option.id);
                     }}
-                    className={`relative cursor-pointer rounded-lg px-2.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] transition-colors ${
+                    className={`relative min-h-10 cursor-pointer rounded-lg px-2 py-2 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors sm:text-[10.5px] md:min-h-0 md:px-2.5 md:py-1.5 md:tracking-[0.14em] ${
                       selected ? 'text-white' : 'text-neutral-400 hover:text-neutral-200'
                     }`}
                   >
@@ -147,7 +147,7 @@ export function AboutSection({
           </div>
         </div>
 
-        <div className="h-52 sm:h-64 md:hidden" aria-hidden="true" />
+        <div className="h-6 md:hidden" aria-hidden="true" />
       </div>
     </section>
   );

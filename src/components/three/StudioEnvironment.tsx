@@ -14,7 +14,7 @@ interface StudioEnvironmentProps {
  * Self-contained procedural studio IBL rig with dynamic section-responsive accent lighting.
  */
 export function StudioEnvironment({ quality, accentColorRef }: StudioEnvironmentProps) {
-  const resolution = quality === 'high' ? 256 : 128;
+  const resolution = quality === 'high' ? 256 : quality === 'medium' ? 128 : 64;
   const accentLightRef = useRef<THREE.PointLight>(null);
 
   useFrame(() => {
